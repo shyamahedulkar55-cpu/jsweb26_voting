@@ -1,0 +1,65 @@
+<html>
+	<head>
+		<title>Age eligible app </title>
+		<style>
+			*{
+				font-size:50px;
+				text-align:center;
+
+			}
+			body{
+				background-color:lightblue;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Age eligible voting app v2</h1>
+		<form onsubmit="check(event)">
+			<input type="number"  id="id_age"  placeholder="enter age"/>
+			<br/><br/>
+			<input type="submit"   value="find eligible age for voting"/>
+		<form>
+		<h2 id="id_msg"></h2>
+		<script>
+			function check(event)
+			{
+			event.preventDefault();
+			let age=document.getElementById("id_age");
+			let msg=document.getElementById("id_msg");
+			
+			if(age.value=="")
+			{
+				alert("please enter age");
+				msg.textContent="";
+				num.focus();
+				return;	
+			}
+			let a = parseFloat(age.value);
+			if((a<=0) || (a>100))
+			{
+				alert("please number between 1 and 100");
+				msg.textContent="";
+				num.focus();
+				return;	
+			}		
+			if(a>=18)
+				msg.textContent="yes u can vote";
+			else
+				msg.textContent="sorry u cannot vote ";
+				
+			
+			}
+		</script>
+
+
+	</body>
+
+
+</html>
+
+
+
+
+
+
+
